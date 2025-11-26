@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Rate India</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Gold Rate <span class="highlight">India</span></h1>
+      <div class="date-badge" id="currentDate">Loading...</div>
+    </header>
+
+    <main>
+      <!-- Home Section -->
+      <section id="home-section" class="active-section">
+        <div class="rate-card glass-panel">
+          <div class="rate-header">
+            <h2>24K Gold</h2>
+            <span class="purity-tag">99.9% Pure</span>
+          </div>
+          <div class="price-display">
+            <span class="currency">₹</span>
+            <span class="amount" id="price-24k">--,--</span>
+            <span class="unit">/10g</span>
+          </div>
+          <div class="trend-indicator" id="trend-24k">
+            <span class="trend-icon">--</span>
+            <span class="trend-value">--%</span>
+          </div>
+        </div>
+
+        <div class="rate-card glass-panel">
+          <div class="rate-header">
+            <h2>22K Gold</h2>
+            <span class="purity-tag">Standard</span>
+          </div>
+          <div class="price-display">
+            <span class="currency">₹</span>
+            <span class="amount" id="price-22k">--,--</span>
+            <span class="unit">/10g</span>
+          </div>
+          <div class="trend-indicator" id="trend-22k">
+            <span class="trend-icon">--</span>
+            <span class="trend-value">--%</span>
+          </div>
+        </div>
+
+        <button id="refresh-btn" class="action-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6"></path>
+            <path d="M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          Refresh Rates
+        </button>
+      </section>
+
+      <!-- History Section -->
+      <section id="history-section">
+        <div class="section-header">
+          <h2>Price History</h2>
+          <button id="clear-history" class="text-btn">Clear</button>
+        </div>
+        <div class="history-list glass-panel" id="history-list">
+          <!-- History items will be injected here -->
+          <div class="empty-state">No history available</div>
+        </div>
+      </section>
+
+      <!-- Prediction Section -->
+      <section id="prediction-section">
+        <div class="prediction-card glass-panel">
+          <div class="prediction-header">
+            <h2>AI Forecast</h2>
+            <span class="beta-tag">BETA</span>
+          </div>
+          <div class="prediction-content">
+            <div class="prediction-circle" id="prediction-circle">
+              <span id="prediction-direction">--</span>
+            </div>
+            <p class="prediction-text" id="prediction-text">Analyze market trends to see predictions.</p>
+            <div class="confidence-meter">
+              <label>Confidence</label>
+              <div class="progress-bar">
+                <div class="progress-fill" id="confidence-fill" style="width: 0%"></div>
+              </div>
+              <span id="confidence-value">0%</span>
+            </div>
+          </div>
+          <button id="predict-btn" class="action-btn secondary">Run Analysis</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass-panel">
+      <button class="nav-item active" data-target="home-section">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Rates</span>
+      </button>
+      <button class="nav-item" data-target="history-section">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+        </svg>
+        <span>History</span>
+      </button>
+      <button class="nav-item" data-target="prediction-section">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+          <polyline points="17 6 23 6 23 12"></polyline>
+        </svg>
+        <span>Predict</span>
+      </button>
+    </nav>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
